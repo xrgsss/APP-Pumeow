@@ -49,5 +49,10 @@ node_modules/
 npm-debug.log*
 jest-coverage/
 
+# Cypress (pengujian automated Modul 5)
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
 # File kunci sementara Microsoft Word
 ~$*
