@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="19.311" tests="3" failures="1">
+  <testsuite name="Root Suite" timestamp="2026-12-10T14:16:09" tests="0" file="cypress\e2e\TC-LOGIN-001.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TC-LOGIN-001 — Validasi input form Login" timestamp="2026-12-10T14:16:09" tests="3" time="19.301" failures="1">
+    <testcase name="TC-LOGIN-001 — Validasi input form Login 1. menampilkan &apos;Email wajib diisi&apos; ketika email kosong" time="6.563" classname="1. menampilkan &apos;Email wajib diisi&apos; ketika email kosong">
+    </testcase>
+    <testcase name="TC-LOGIN-001 — Validasi input form Login 2. menampilkan &apos;Format email tidak valid&apos; ketika format email salah" time="0.000" classname="2. menampilkan &apos;Format email tidak valid&apos; ketika format email salah">
+      <failure message="`cy.type()` failed because it targeted a disabled element.
+
+The element typed into was:
+
+  &gt; &lt;input id=&quot;loginPassword&quot; type=&quot;password&quot; placeholder=&quot;Enter password&quot; required=&quot;&quot;&gt;
+
+Ensure the element does not have an attribute named `disabled` before typing into it.
+
+https://on.cypress.io/type" type="CypressError"><![CDATA[CypressError: `cy.type()` failed because it targeted a disabled element.
+
+The element typed into was:
+
+  > <input id="loginPassword" type="password" placeholder="Enter password" required="">
+
+Ensure the element does not have an attribute named `disabled` before typing into it.
+
+https://on.cypress.io/type
+    at <unknown> (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:94390:78)
+    at tryCatcher (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1364:23)
+    at Promise._settlePromiseFromHandler (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1076:31)
+    at Promise._settlePromise (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1133:18)
+    at Promise._settlePromise0 (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1178:10)
+    at Promise._settlePromises (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1258:18)
+    at _drainQueueStep (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1964:12)
+    at _drainQueue (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1957:9)
+    at Async._drainQueues (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1973:5)
+    at Async.drainQueues (https://app-pumeow.vercel.app/__cypress/runner/cypress_runner.js:1843:14)]]></failure>
+    </testcase>
+    <testcase name="TC-LOGIN-001 — Validasi input form Login 3. menampilkan &apos;Password minimal 6 karakter&apos; ketika password kurang dari 6 karakter" time="6.092" classname="3. menampilkan &apos;Password minimal 6 karakter&apos; ketika password kurang dari 6 karakter">
+    </testcase>
+  </testsuite>
+</testsuites>

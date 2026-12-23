@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="9.398" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-10T14:16:32" tests="0" file="cypress\e2e\TC-LOGIN-002.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TC-LOGIN-002 — Login berhasil dengan akun terdaftar" timestamp="2026-12-10T14:16:32" tests="1" time="9.389" failures="0">
+    <testcase name="TC-LOGIN-002 — Login berhasil dengan akun terdaftar 1. login dengan akun terdaftar dan mendarat di halaman Beranda" time="9.301" classname="1. login dengan akun terdaftar dan mendarat di halaman Beranda">
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -42,6 +42,22 @@ try {
   console.error("Firebase init error:", e);
 }
 
+const LEGACY_IMAGE_MAP = {
+  "assets/images/logo.png": "assets/images/logo.webp",
+  "assets/images/pudding milk.png": "assets/images/pudding milk.webp",
+  "assets/images/pudding coklat.png": "assets/images/pudding coklat.webp",
+  "assets/images/pudding mangga.png": "assets/images/pudding mangga.webp",
+  "assets/images/pudding taro.png": "assets/images/pudding taro.webp",
+  "assets/images/pudding pandan.png": "assets/images/pudding pandan.webp",
+  "assets/images/pudding buah.png": "assets/images/pudding buah.webp"
+};
+
+function normalizeImageAsset(imageAsset, fallback = "assets/images/logo.webp") {
+  const value = (imageAsset || "").trim();
+  if (!value) return fallback;
+  return LEGACY_IMAGE_MAP[value] || value;
+}
+
 const DEFAULT_PRODUCTS = [
   {
     id: 1,
@@ -50,7 +66,7 @@ const DEFAULT_PRODUCTS = [
     price: 12000,
     stock: 20,
     description: "Pudding rasa vanilla lembut dengan topping fresh cream.",
-    imageAsset: "assets/images/pudding milk.png",
+    imageAsset: "assets/images/pudding milk.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.7,
     isAvailable: true
@@ -62,7 +78,7 @@ const DEFAULT_PRODUCTS = [
     price: 13000,
     stock: 15,
     description: "Pudding coklat pekat dengan lapisan ganache tipis.",
-    imageAsset: "assets/images/pudding coklat.png",
+    imageAsset: "assets/images/pudding coklat.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.8,
     isAvailable: true
@@ -74,7 +90,7 @@ const DEFAULT_PRODUCTS = [
     price: 14000,
     stock: 10,
     description: "Pudding mangga dengan puree asli dan aroma tropis.",
-    imageAsset: "assets/images/pudding mangga.png",
+    imageAsset: "assets/images/pudding mangga.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.6,
     isAvailable: true
@@ -86,7 +102,7 @@ const DEFAULT_PRODUCTS = [
     price: 15000,
     stock: 12,
     description: "Pudding taro ungu lembut dengan aroma talas manis.",
-    imageAsset: "assets/images/pudding taro.png",
+    imageAsset: "assets/images/pudding taro.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.7,
     isAvailable: true
@@ -98,7 +114,7 @@ const DEFAULT_PRODUCTS = [
     price: 15000,
     stock: 8,
     description: "Pudding pandan wangi dengan santan gurih dan gula merah.",
-    imageAsset: "assets/images/pudding pandan.png",
+    imageAsset: "assets/images/pudding pandan.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.6,
     isAvailable: true
@@ -110,7 +126,7 @@ const DEFAULT_PRODUCTS = [
     price: 16000,
     stock: 5,
     description: "Pudding creamy dengan topping potongan buah segar.",
-    imageAsset: "assets/images/pudding buah.png",
+    imageAsset: "assets/images/pudding buah.webp",
     location: "Dapur Pumeow, Malang",
     rating: 4.8,
     isAvailable: true
@@ -364,6 +380,7 @@ function loadState(storage = localStorage) {
       const stock = typeof p.stock === "number" ? p.stock : 15;
       return {
         ...p,
+        imageAsset: normalizeImageAsset(p.imageAsset),
         stock,
         isAvailable: stock > 0 && p.isAvailable !== false
       };
@@ -666,6 +683,7 @@ async function firebaseFetchProducts() {
           return {
             id: isNaN(d.id) ? d.id : Number(d.id),
             ...data,
+            imageAsset: normalizeImageAsset(data.imageAsset),
             stock,
             isAvailable: stock > 0 && data.isAvailable !== false
           };
@@ -1077,7 +1095,7 @@ function renderLogin() {
   return `
     <section class="view">
       <article class="login-card">
-        <figure class="logo-wrap"><img src="assets/images/logo.png" alt="Pumeow" class="logo-img"></figure>
+        <figure class="logo-wrap"><img src="assets/images/logo.webp" alt="Pumeow" class="logo-img"></figure>
         <h1 class="login-title">PumeowID</h1>
         <p class="login-subtitle">Login untuk melanjutkan</p>
         <form class="form" id="loginForm" novalidate>
@@ -1894,7 +1912,7 @@ function renderProductModal() {
             <label class="field-label">Foto Produk</label>
             <div style="display:flex; gap:12px; align-items:center; margin-bottom:8px;">
               <div style="width:70px; height:70px; border-radius:12px; overflow:hidden; border:2px dashed var(--border); display:grid; place-items:center; background:#faf7f5; flex-shrink:0;">
-                <img id="prodModalImgPreview" src="${p.imageAsset || "assets/images/logo.png"}" alt="Preview" style="width:100%; height:100%; object-fit:cover;">
+                <img id="prodModalImgPreview" src="${normalizeImageAsset(p.imageAsset)}" alt="Preview" style="width:100%; height:100%; object-fit:cover;">
               </div>
               <div style="flex:1;">
                 <input type="file" id="prodModalFileInput" accept="image/*" style="display:none;">
@@ -1905,12 +1923,12 @@ function renderProductModal() {
               </div>
             </div>
 
-            <input type="hidden" id="prodModalImg" value="${p.imageAsset || "assets/images/logo.png"}">
+            <input type="hidden" id="prodModalImg" value="${normalizeImageAsset(p.imageAsset)}">
 
             <details style="font-size:0.8rem; margin-top:4px;">
               <summary style="cursor:pointer; color:var(--brown); font-weight:600;">Atau masukkan URL / Path gambar manual</summary>
               <div style="margin-top:6px;">
-                <input class="input-field" id="prodModalImgUrl" type="text" value="${p.imageAsset && !p.imageAsset.startsWith("data:") ? p.imageAsset : ""}" placeholder="assets/images/... atau https://...">
+                <input class="input-field" id="prodModalImgUrl" type="text" value="${p.imageAsset && !p.imageAsset.startsWith("data:") ? normalizeImageAsset(p.imageAsset) : ""}" placeholder="assets/images/... atau https://...">
               </div>
             </details>
           </div>
@@ -2658,7 +2676,7 @@ document.addEventListener("submit", async (event) => {
     const price = Number(document.getElementById("prodModalPrice")?.value) || 0;
     const stock = Number(document.getElementById("prodModalStock")?.value) || 0;
     const description = document.getElementById("prodModalDesc")?.value.trim() || "";
-    const imageAsset = document.getElementById("prodModalImg")?.value.trim() || "assets/images/pudding milk.png";
+    const imageAsset = normalizeImageAsset(document.getElementById("prodModalImg")?.value, "assets/images/pudding milk.webp");
     const location = document.getElementById("prodModalLoc")?.value.trim() || "Dapur Pumeow, Malang";
     const isAvailable = document.getElementById("prodModalAvailable")?.checked ?? true;
 

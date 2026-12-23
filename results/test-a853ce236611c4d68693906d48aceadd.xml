@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="11.808" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-10T14:15:54" tests="0" file="cypress\e2e\TC-CART-001.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TC-CART-001 — Menambahkan produk ke keranjang" timestamp="2026-12-10T14:15:54" tests="1" time="11.801" failures="0">
+    <testcase name="TC-CART-001 — Menambahkan produk ke keranjang 1. menambahkan produk pertama ke keranjang lalu melihatnya tampil di Keranjang" time="11.733" classname="1. menambahkan produk pertama ke keranjang lalu melihatnya tampil di Keranjang">
+    </testcase>
+  </testsuite>
+</testsuites>
